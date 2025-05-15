@@ -58,7 +58,7 @@ source "amazon-ebs" "amazon_ebs" {
   ami_regions             = "${var.ami_regions}"
   ami_users               = "${var.aws_accounts}"
   snapshot_users          = "${var.aws_accounts}"
-  ami_groups              = ["all"]
+  #ami_groups              = ["all"]
   encrypt_boot            = false
   instance_type           = "${var.aws_instance_type}"
   launch_block_device_mappings {
