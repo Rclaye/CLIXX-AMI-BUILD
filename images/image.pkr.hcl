@@ -1,5 +1,5 @@
 variable "aws_source_ami" {
-  default = "amzn2-ami-hvm-2.0.20210326.0-x86_64-gp2"
+  default = "amzn2-ami-kernel-5.10-hvm-2.0.20250512.0-x86_64-gp2"
 }
 
 variable "aws_instance_type" {
@@ -18,7 +18,7 @@ variable "component" {
 variable "aws_accounts" {
   type = list(string)
   # default= ["577701061234","560089993749"]
-  default= ["577701061234"]
+  default= ["924305315126"]
 }
 
 variable "ami_regions" {
@@ -52,12 +52,13 @@ data "amazon-ami" "source_ami" {
 
 source "amazon-ebs" "amazon_ebs" {
   # assume_role {
-  #   role_arn     = "arn:aws:iam::560089993749:role/Engineer"
+  #   role_arn     = "arn:aws:iam::924305315126:role/Engineer"
   # }
   ami_name                = "${var.ami_name}"
   ami_regions             = "${var.ami_regions}"
   ami_users               = "${var.aws_accounts}"
   snapshot_users          = "${var.aws_accounts}"
+  ami_groups              = ["all"]
   encrypt_boot            = false
   instance_type           = "${var.aws_instance_type}"
   launch_block_device_mappings {
