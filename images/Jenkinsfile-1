@@ -25,7 +25,6 @@ pipeline {
                  export PACKER_LOG=1
                  export PACKER_LOG_PATH=$WORKSPACE/packer.log
                  /usr/bin/packer plugin install github.com/hashicorp/amazon
-                 /usr/bin/packer init
                  /usr/bin/packer build -force image.pkr.hcl 
                  '''
                
