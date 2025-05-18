@@ -18,16 +18,16 @@ variable "component" {
 variable "aws_accounts" {
   type = list(string)
   # default= ["577701061234","560089993749"]
-  default= ["924305315126"]
+  default= ["436083576863"]
 }
 
 variable "ami_regions" {
   type = list(string)
-  default =["us-east-1"]
+  default =["us-east-2"]
 }
 
 variable "aws_region" {
-  default = "us-east-1"
+  default = "us-east-2"
 }
 
 data "amazon-ami" "source_ami" {
