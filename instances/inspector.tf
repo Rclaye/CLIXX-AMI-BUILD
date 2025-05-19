@@ -20,7 +20,6 @@ resource "aws_inspector_assessment_template" "stack_hardening_rules" {
     "arn:aws:inspector:us-east-2:316112463485:rulespackage/0-gEjTy7T7",
     "arn:aws:inspector:us-east-2:316112463485:rulespackage/0-rExsr2X8",
     "arn:aws:inspector:us-east-2:316112463485:rulespackage/0-PmNV0Tcd",
-    "arn:aws:inspector:us-east-2:316112463485:rulespackage/0-R01qwB5Q",
   ]
 }
 
