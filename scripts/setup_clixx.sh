@@ -13,21 +13,6 @@ sudo yum install -y php-mbstring php-xml php-gd php-curl
 curl -O https://inspector-agent.amazonaws.com/linux/latest/install
 sudo bash install
 
-# Setup sudo to allow no-password sudo for "clixx" group and adding "clixx" user
-sudo groupadd -r clixx
-sudo useradd -m -s /bin/bash clixx
-sudo usermod -a -G clixx clixx
-sudo cp /etc/sudoers /etc/sudoers.orig
-echo "clixx  ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/clixx
-
-# Installing SSH key
-sudo mkdir -p /home/clixx/.ssh
-sudo chmod 700 /home/clixx/.ssh
-sudo cp /tmp/clixx-packer.pub /home/clixx/.ssh/authorized_keys
-sudo chmod 600 /home/clixx/.ssh/authorized_keys
-sudo chown -R clixx /home/clixx/.ssh
-sudo usermod --shell /bin/bash clixx
-
 # Install WordPress CLI
 cd /tmp
 curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar

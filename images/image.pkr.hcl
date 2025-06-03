@@ -1,5 +1,5 @@
 variable "aws_source_ami" {
-  default = "amzn2-ami-kernel-5.10-hvm-*-x86_64-gp2"  // Fixed AMI name pattern to use wildcard
+  default = "amzn2-ami-kernel-5.10-hvm-*-x86_64-gp2"
 }
 
 variable "aws_instance_type" {
@@ -30,7 +30,10 @@ variable "aws_region" {
 
 data "amazon-ami" "source_ami" {
   filters = {
-    name = "${var.aws_source_ami}"
+    name                 = "${var.aws_source_ami}"
+    root-device-type     = "ebs"
+    virtualization-type  = "hvm"
+    state                 = "available"
   }
   most_recent = true
   owners      = ["amazon"]
