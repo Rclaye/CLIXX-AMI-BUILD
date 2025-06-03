@@ -1,5 +1,5 @@
 variable "aws_source_ami" {
-  default = "amzn2-ami-kernel-5.10-hvm-2.0.20250512.0-x86_64-gp2"
+  default = "ami-0e58b56aa4d64231b"
 }
 
 variable "aws_instance_type" {
@@ -7,27 +7,25 @@ variable "aws_instance_type" {
 }
 
 variable "ami_name" {
-  default = "ami-stack-51"
+  default = "clixx-ami-51"
 }
 
 variable "component" {
   default = "clixx"
 }
 
-
 variable "aws_accounts" {
   type = list(string)
-  # default= ["577701061234","560089993749"]
-  default= ["436083576863"]
+  default= ["924305315126"]
 }
 
 variable "ami_regions" {
   type = list(string)
-  default =["us-east-2"]
+  default =["us-east-1"]
 }
 
 variable "aws_region" {
-  default = "us-east-2"
+  default = "us-east-1"
 }
 
 data "amazon-ami" "source_ami" {
@@ -35,30 +33,15 @@ data "amazon-ami" "source_ami" {
     name = "${var.aws_source_ami}"
   }
   most_recent = true
-  owners      = ["336528460023","amazon"]
+  owners      = ["amazon"]
   region      = "${var.aws_region}"
 }
 
-
-
-
-# locals { timestamp = regex_replace(timestamp(), "[- TZ:]", "") }
-
-
-# source blocks are generated from your builders; a source can be referenced in
-# build blocks. A build block runs provisioners and post-processors on a
-# source.
-
-
 source "amazon-ebs" "amazon_ebs" {
-  # assume_role {
-  #   role_arn     = "arn:aws:iam::924305315126:role/Engineer"
-  # }
   ami_name                = "${var.ami_name}"
   ami_regions             = "${var.ami_regions}"
   ami_users               = "${var.aws_accounts}"
   snapshot_users          = "${var.aws_accounts}"
-  #ami_groups              = ["all"]
   encrypt_boot            = false
   instance_type           = "${var.aws_instance_type}"
   launch_block_device_mappings {
@@ -75,11 +58,15 @@ source "amazon-ebs" "amazon_ebs" {
   ssh_username            = "ec2-user"
 }
 
-
-# a build block invokes sources and runs provisioning steps on them.
 build {
   sources = ["source.amazon-ebs.amazon_ebs"]
+  
+  provisioner "file" {
+    source      = "../scripts/clixx_key.pub"
+    destination = "/tmp/clixx-packer.pub"
+  }
+  
   provisioner "shell" {
-    script = "../scripts/setup.sh"
+    script = "../scripts/setup_clixx.sh"
   }
 }
