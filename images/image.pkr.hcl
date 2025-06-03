@@ -1,5 +1,5 @@
 variable "aws_source_ami" {
-  default = "ami-0e58b56aa4d64231b"
+  default = "amzn2-ami-kernel-5.10-hvm-*-x86_64-gp2"  // Fixed AMI name pattern to use wildcard
 }
 
 variable "aws_instance_type" {
@@ -16,7 +16,7 @@ variable "component" {
 
 variable "aws_accounts" {
   type = list(string)
-  default= ["924305315126"]
+  default= ["924305315126", "436083576863"]
 }
 
 variable "ami_regions" {
