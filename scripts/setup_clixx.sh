@@ -2,15 +2,16 @@
 set -x
 
 # Update system
-sudo dnf update -y
+sudo yum update -y
 
 # Install necessary dependencies for Clixx application
-sudo dnf install -y httpd mariadb-server php php-mysqlnd git nfs-utils
-sudo dnf install -y php-mbstring php-xml php-gd php-curl
+sudo yum install -y httpd mariadb-server php php-mysqlnd git nfs-utils
+sudo amazon-linux-extras install -y lamp-mariadb10.2-php7.2 php7.2
+sudo yum install -y php-mbstring php-xml php-gd php-curl
 
 # Install AWS Inspector Agent
-curl -O https://inspector-agent.amazonaws.com/amazon-inspector-agent/latest/linux/installer
-sudo bash installer
+curl -O https://inspector-agent.amazonaws.com/linux/latest/install
+sudo bash install
 
 # Setup sudo to allow no-password sudo for "clixx" group and adding "clixx" user
 sudo groupadd -r clixx
@@ -48,7 +49,7 @@ unzip awscliv2.zip
 sudo ./aws/install
 
 # Set up LVM tools for EBS volume management
-sudo dnf install -y lvm2
+sudo yum install -y lvm2
 
 # Configure Apache for WordPress
 sudo sed -i 's/AllowOverride None/AllowOverride All/g' /etc/httpd/conf/httpd.conf
