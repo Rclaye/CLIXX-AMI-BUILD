@@ -128,6 +128,6 @@ variable "wp_admin_password" {
 variable "wp_admin_email" {
   description = "WordPress admin email"
   type        = string
-  default     = "richard.claye@gmail.com"
+  default     = "devops@example.com"
   sensitive   = true
 }
