@@ -16,7 +16,7 @@ variable "component" {
 
 variable "aws_accounts" {
   type = list(string)
-  default= ["924305315126", "436083576863"]
+  default= []
 }
 
 variable "ami_regions" {
